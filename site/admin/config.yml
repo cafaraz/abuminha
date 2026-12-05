@@ -45,11 +45,12 @@ collections:
         options:
           - {label: "ഇസ്ലാം", value: islam}
           - {label: "ആദർശം", value: aadarsham}
+          - {label: "വചനാമൃതം", value: vachanam}
           - {label: "രാഷ്ട്രീയം", value: politics}
           - {label: "സമകാലികം", value: current}
+          - {label: "കായികം", value: sports}
           - {label: "മൈ ഫാമിലി", value: family}
           - {label: "അക്ഷരമുറ്റം (മറ്റുള്ളവരുടെ രചനകൾ)", value: kids}
-          - {label: "വചനാമൃതം", value: vachanam}
       - label: "ഈ ടാബുകളിലും കാണിക്കുക (വേണമെങ്കിൽ)"
         name: also
         widget: select
@@ -59,11 +60,12 @@ collections:
         options:
           - {label: "ഇസ്ലാം", value: islam}
           - {label: "ആദർശം", value: aadarsham}
+          - {label: "വചനാമൃതം", value: vachanam}
           - {label: "രാഷ്ട്രീയം", value: politics}
           - {label: "സമകാലികം", value: current}
+          - {label: "കായികം", value: sports}
           - {label: "മൈ ഫാമിലി", value: family}
           - {label: "അക്ഷരമുറ്റം (മറ്റുള്ളവരുടെ രചനകൾ)", value: kids}
-          - {label: "വചനാമൃതം", value: vachanam}
       - label: "ഉപവിഭാഗം (ആദർശം മാത്രം)"
         name: sub
         widget: select

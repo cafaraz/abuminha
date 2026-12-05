@@ -24,7 +24,7 @@ DPI = 150
 MAX_W, MAX_H = 1240, 1754
 THUMB_W = 180
 WATERMARK = "abuminha.com"
-CATEGORIES = {"islam", "aadarsham", "current", "politics", "vachanam", "family", "kids"}
+CATEGORIES = {"islam", "aadarsham", "current", "politics", "vachanam", "family", "kids", "sports"}
 
 
 def as_date(v):
