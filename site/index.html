@@ -318,9 +318,37 @@ article blockquote{margin:1.4em 0;padding:.6em 1.2em;border-left:3px solid var(-
 .altbtn:hover{background:var(--maroon);color:#fff}
 .enread article{font-family:"Noto Serif Malayalam",Georgia,serif;line-height:1.8}
 body.en .hero h1{line-height:1.05}
+
+/* ===== വീഡിയോകൾ ===== */
+.vids{position:relative;padding:6px 0 70px}
+.vcard{position:relative;display:flex;flex-direction:column;text-align:left;border:1px solid rgba(0,0,0,.05);border-radius:14px;padding:0 0 18px;background:#fff;color:var(--ink);overflow:hidden;text-decoration:none;box-shadow:0 10px 26px -18px rgba(20,30,50,.55);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.vcard:hover{transform:translateY(-6px);box-shadow:0 22px 36px -20px rgba(20,30,50,.6)}
+.vth{position:relative;display:block;aspect-ratio:16/9;background:#1b2633 center/cover no-repeat;margin-bottom:14px}
+.vth.fbn{background:linear-gradient(135deg,#1877f2,#0b4fb3)}
+.vth.fbn:after{content:"f";position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font:800 76px/1 Arial,sans-serif;color:rgba(255,255,255,.9)}
+.vplay{position:absolute;left:50%;top:50%;width:62px;height:44px;margin:-22px 0 0 -31px;border-radius:12px;background:rgba(200,20,20,.92);box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .25s,background .25s}
+.vplay:after{content:"";position:absolute;left:25px;top:13px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff}
+.vcard:hover .vplay,.vemb:hover .vplay{transform:scale(1.1);background:#e01b1b}
+.vsrc{position:absolute;left:10px;bottom:10px;font:700 12px/1 var(--hf);color:#fff;background:rgba(0,0,0,.62);padding:6px 9px 4px;border-radius:999px}
+.vsrc.fb{background:#1877f2}
+.vcard h3{margin:0 18px 6px;font-size:19px;line-height:1.35;color:var(--navy);overflow-wrap:anywhere}
+.vcard p{margin:0 18px;color:var(--mut);font-size:14px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vcard .ext{position:absolute;right:10px;top:10px;font:700 12px/1 var(--hf);color:#fff;background:rgba(0,0,0,.5);padding:6px 9px 4px;border-radius:999px}
+.vmodal{position:fixed;inset:0;z-index:90;background:rgba(6,14,24,.96);display:none;align-items:center;justify-content:center;padding:18px}
+.vmodal.on{display:flex;animation:fadein .2s}
+.vbox{width:min(1100px,100%);position:relative}
+.vfr{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.vfr iframe,.vemb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vbox b{display:block;color:#fff;font:700 18px/1.4 var(--hf);margin-top:12px;padding-right:50px}
+.vx{position:absolute;right:0;top:-52px;width:44px;height:44px;border-radius:50%;border:0;background:var(--gold);color:var(--navy);font-size:20px;font-weight:700}
+.page .vemb{position:relative;aspect-ratio:16/9;margin:24px 0;border-radius:12px;overflow:hidden;background:#1b2633;cursor:pointer;box-shadow:0 14px 30px -18px rgba(0,0,0,.6)}
+.page .vemb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0;border-radius:0}
+.page .fbemb{display:flex;align-items:center;gap:16px;margin:24px 0;padding:16px 18px;border-radius:12px;background:#eef4ff;border:1px solid #cfe0fb;text-decoration:none;color:var(--ink)}
+.page .fbemb .fbi{flex:none;width:52px;height:52px;border-radius:50%;background:#1877f2;color:#fff;display:grid;place-items:center;font:800 30px/1 Arial,sans-serif}
+.page .fbemb b{display:block;color:#1877f2;font-family:var(--hf)}.page .fbemb small{color:var(--mut);font-size:14px}
 /* ===== responsive ===== */
-.nav button{padding:11px 8px 9px;font-size:15px}
-@media(max-width:1300px){.nav button{padding:11px 6px 9px;font-size:14px}}
+.nav button{padding:11px 6px 9px;font-size:14.5px}.nav svg{width:15px;height:15px}
+@media(max-width:1300px){.nav button{padding:11px 4px 9px;font-size:13px}}
 @media(max-width:1180px){
  .mbtn{display:grid}
  .navrow{position:absolute;top:28px;right:max(4vw,18px);padding:0;gap:10px}
@@ -434,6 +462,13 @@ body.en .hero h1{line-height:1.05}
     <button class="more" data-go="all" data-t="more"></button>
    </div>
   </section>
+  <section class="vids" id="vidsec">
+   <div class="wrap">
+    <h2 class="stitle" data-in data-t="videos"></h2>
+    <div class="cards" id="hvids"></div>
+    <button class="more" data-go="videos" data-t="allVids"></button>
+   </div>
+  </section>
   </div>
 
   <section class="dark" id="popsec">
@@ -465,6 +500,11 @@ body.en .hero h1{line-height:1.05}
    <div class="cards listgrid" id="grid"></div>
    <button class="more lmore" id="lmore"></button>
   </section>
+ </div>
+
+ <div class="view" id="v-videos">
+  <div class="pghead"><span class="pat"></span><div class="wrap"><h2 data-t="videos"></h2><p data-t="vidsLead"></p></div></div>
+  <section class="wrap" style="padding-top:34px;padding-bottom:70px"><div class="cards" id="vgrid"></div></section>
  </div>
 
  <div class="view" id="v-topics">
@@ -518,6 +558,7 @@ body.en .hero h1{line-height:1.05}
  <div class="wrap"><button class="appbtn" data-app><span>📲</span><span data-t="appBtn"></span></button></div>
  <div class="wrap copy" id="copy"></div>
 </footer>
+<div class="vmodal" id="vmodal" role="dialog" aria-modal="true"><div class="vbox"><button class="vx" id="vx" aria-label="അടയ്ക്കുക">✕</button><div class="vfr" id="vfr"></div><b id="vtit"></b></div></div>
 <div class="ios" id="ios" role="dialog" aria-modal="true"><div><b data-t="iosT"></b><ol><li data-t="ios1"></li><li data-t="ios2"></li><li data-t="ios3"></li></ol><button id="iosx" data-t="ok"></button></div></div>
 
 <script src="vendor/page-flip.browser.js"></script>
@@ -537,7 +578,7 @@ const CATS=[
  {id:"kids",g:["#3a55b4"],name:"അക്ഷരമുറ്റം",lead:"കുട്ടികളും കുടുംബാംഗങ്ങളും കൂട്ടുകാരും എഴുതിയ രചനകൾ",en:"Aksharamuttam",elead:"Writings by children, family and friends"},
  {id:"books",g:["#1d3f6b"],name:"പുസ്തകങ്ങൾ",lead:"ചിത്ര പുസ്തകങ്ങളും അധ്യായങ്ങളായി വായിക്കാവുന്ന പുസ്തകങ്ങളും",en:"Books",elead:"Illustrated books and books in chapters"}];
 const T={
- ml:{home:"Home",sBooks:"പുസ്തകങ്ങൾ",sArts:"ലേഖനങ്ങൾ",sTopics:"വിഷയങ്ങൾ",latest:"ഏറ്റവും പുതിയവ",popular:"പോപ്പുലർ ആർട്ടിക്കിൾസ്",more:"എല്ലാ രചനകളും കാണുക →",showMore:"കൂടുതൽ കാണിക്കുക",left:n=>`(${n} ബാക്കി)`,allTopics:"എല്ലാ വിഷയങ്ങളും",tyBooks:"പുസ്തകങ്ങൾ",mltag:"മലയാളം",
+ ml:{videos:"വീഡിയോകൾ",vidsLead:"YouTube വീഡിയോകളും Facebook പോസ്റ്റുകളും",allVids:"എല്ലാ വീഡിയോകളും കാണുക →",noVids:"വീഡിയോകൾ ഉടൻ വരുന്നു.",home:"Home",sBooks:"പുസ്തകങ്ങൾ",sArts:"ലേഖനങ്ങൾ",sTopics:"വിഷയങ്ങൾ",latest:"ഏറ്റവും പുതിയവ",popular:"പോപ്പുലർ ആർട്ടിക്കിൾസ്",more:"എല്ലാ രചനകളും കാണുക →",showMore:"കൂടുതൽ കാണിക്കുക",left:n=>`(${n} ബാക്കി)`,allTopics:"എല്ലാ വിഷയങ്ങളും",tyBooks:"പുസ്തകങ്ങൾ",mltag:"മലയാളം",
   appBtn:"ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക",iosT:"iPhone-ൽ ആപ്പ് ചേർക്കാൻ",ios1:"ഈ പേജ് Safari-യിൽ തുറക്കുക.",ios2:"താഴെയുള്ള Share ബട്ടൺ (⬆) അമർത്തുക.",ios3:"\"Add to Home Screen\" തിരഞ്ഞെടുത്ത് \"Add\" അമർത്തുക.",ok:"ശരി",
   kf:"ചിത്ര പുസ്തകം",kb:"പുസ്തകം",ka:"ലേഖനം",pages:"പേജുകൾ",chs:"അധ്യായങ്ങൾ",min:"മിനിറ്റ്",minRead:"മിനിറ്റ് വായന",by:"എഴുതിയത്",
   arts:"എല്ലാ രചനകളും",artsLead:"ലേഖനങ്ങളും പുസ്തകങ്ങളും — ഏറ്റവും പുതിയത് ആദ്യം",tyArts:"ലേഖനങ്ങൾ",search:"തിരയുക",searchLead:"പുസ്തകങ്ങളിലും ലേഖനങ്ങളിലും തിരയാം",searchPh:"തിരയുക…",
@@ -551,7 +592,7 @@ const T={
   fName:"പേര്",fContact:"ഇമെയിൽ അല്ലെങ്കിൽ ഫോൺ (വേണമെങ്കിൽ)",fMsg:"നിങ്ങളുടെ അഭിപ്രായം",fSend:"അയക്കുക",fSending:"അയക്കുന്നു…",
   fThanks:"നന്ദി! നിങ്ങളുടെ അഭിപ്രായം ലഭിച്ചു.",fFail:"അയക്കാൻ കഴിഞ്ഞില്ല. ഒന്നുകൂടി ശ്രമിക്കുക",fViaWa:"അല്ലെങ്കിൽ WhatsApp വഴി അറിയിക്കുക",fSoon:"ഫോം ഉടൻ പ്രവർത്തനക്ഷമമാകും.",
   nextCh:d=>`അടുത്ത അധ്യായം ${d?fmtDate(d)+"-ന്":"ഉടൻ"} വരുന്നു`,soFar:(a,b)=>`ഇതുവരെ ${a} / ${b} അധ്യായങ്ങൾ പ്രസിദ്ധീകരിച്ചു.`},
- en:{home:"Home",sBooks:"Books",sArts:"Articles",sTopics:"Topics",latest:"Latest",popular:"Popular Articles",more:"See all writings →",showMore:"Show more",left:n=>`(${n} more)`,allTopics:"All topics",tyBooks:"Books",mltag:"മലയാളം",
+ en:{videos:"Videos",vidsLead:"YouTube videos and Facebook posts",allVids:"See all videos →",noVids:"Videos are coming soon.",home:"Home",sBooks:"Books",sArts:"Articles",sTopics:"Topics",latest:"Latest",popular:"Popular Articles",more:"See all writings →",showMore:"Show more",left:n=>`(${n} more)`,allTopics:"All topics",tyBooks:"Books",mltag:"മലയാളം",
   appBtn:"Install the app",iosT:"Add the app on iPhone",ios1:"Open this page in Safari.",ios2:"Tap the Share button (⬆) at the bottom.",ios3:"Choose \"Add to Home Screen\", then \"Add\".",ok:"OK",
   kf:"Picture book",kb:"Book",ka:"Article",pages:"pages",chs:"chapters",min:"min",minRead:"min read",by:"By",
   arts:"All Writings",artsLead:"Articles and books — newest first",tyArts:"Articles",search:"Search",searchLead:"Search the English writings",searchPh:"Search…",
@@ -634,6 +675,7 @@ function applyLang(){
  document.documentElement.lang=en?"en":"ml";document.body.classList.toggle("en",en);
  document.title=en?`${S.site_name} · English`:`${S.site_name} ${S.tagline}`;
  $("#nav").innerHTML=[{id:"home"},...CATS].map(c=>`<button data-go="${c.id=="home"?"home":"c-"+c.id}" data-k="${c.id}">${c.id=="home"?`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg>${t("home")}`:cname(c)}</button>`).join("")
+  +`<button data-go="videos" data-k="videos">${t("videos")}</button>`
   +`<button class="lg" data-lang>${t("langBtn")}</button>`+(appOK()?`<button class="lg" data-app>📲 ${t("appBtn")}</button>`:"");
  $("#lbtn").textContent=t("langBtn");
  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
@@ -678,11 +720,26 @@ function autoplay(){clearInterval(sTimer);if(matchMedia("(prefers-reduced-motion
  sl.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)moveSlider(sIdx+(dx<0?1:-1));x0=null;autoplay()})}
 
 /* ---- views ---- */
-function show(v){document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==v));menu(false);
+function show(v){if($("#vmodal").classList.contains("on"))closeVid();document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==v));menu(false);
  if(v!="v-flip"&&$("#v-flip").classList.contains("full"))toggleFull(false);
  if(v!="v-flip"&&pf){try{pf.destroy()}catch(e){}pf=null}scrollTo({top:0,behavior:"instant"});requestAnimationFrame(watch)}
 
+/* ---- വീഡിയോകൾ: YouTube-ൽ നിന്ന് നേരിട്ട് പ്ലേ ആകും, സ്റ്റോറേജ് ഉപയോഗിക്കുന്നില്ല ---- */
+const VIDS=L.videos||[];
+const vtitle=v=>LANG=="en"&&v.title_en?v.title_en:v.title;
+const vcard=(v,n)=>{const th=v.thumb?`style="background-image:url('${esc(v.thumb)}')"`:"";
+ const inner=`<span class="vth${!v.thumb?" fbn":""}" ${th}>${v.kind=="yt"?`<i class="vplay"></i><em class="vsrc">YouTube</em>`:`<em class="vsrc fb">Facebook</em><em class="ext">↗</em>`}</span><h3>${esc(vtitle(v))}</h3>${v.desc&&LANG!="en"?`<p>${esc(v.desc)}</p>`:""}`;
+ return v.kind=="yt"?`<button class="vcard reveal" style="--d:${(n%4)*.09}s" data-yt="${v.yt}" data-vt="${esc(vtitle(v))}">${inner}</button>`
+  :`<a class="vcard reveal" style="--d:${(n%4)*.09}s" href="${esc(v.href)}" target="_blank" rel="noopener">${inner}</a>`};
+const ytSrc=id=>`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
+const ytFrame=(id,ti)=>`<iframe src="${ytSrc(id)}" title="${esc(ti||"YouTube")}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+function openVid(id,ti){$("#vfr").innerHTML=ytFrame(id,ti);$("#vtit").textContent=ti||"";$("#vmodal").classList.add("on");document.body.style.overflow="hidden"}
+function closeVid(){$("#vmodal").classList.remove("on");$("#vfr").innerHTML="";document.body.style.overflow=""}
+function videosView(){cur="videos";backTo="videos";setNav("videos");show("v-videos");
+ $("#vgrid").innerHTML=VIDS.length?VIDS.map(vcard).join(""):`<div class="empty">${t("noVids")}</div>`;requestAnimationFrame(watch)}
+
 function home(){cur="home";backTo="home";setNav("home");
+ $("#vidsec").style.display=VIDS.length?"":"none";$("#hvids").innerHTML=VIDS.slice(0,4).map(vcard).join("");
  const latest=[...ITEMS].sort((a,b)=>sortKey(b).localeCompare(sortKey(a))).slice(0,8);
  $("#latest").innerHTML=latest.length?latest.map(card).join(""):`<div class="empty">${t("soonAll")}</div>`;
  show("v-home");layoutSlider()}
@@ -897,6 +954,7 @@ function route(){
  else if(kind=="c"&&CATS.some(c=>c.id==id)){if(mode!="cat"||cur!=id){sub=null;q="";$("#q").value=""}mode="cat";cur=id;list()}
  else if(kind=="all"||h=="search"){const m=kind=="all"?"all":"search";if(mode!=m){q="";$("#q").value="";allCat=""}if(m=="all"){allType=id=="a"||id=="b"?id:"";if(allType=="b")allCat=""}mode=m;cur=m;list()}
  else if(h=="topics")topics();
+ else if(h=="videos")videosView();
  else if(["about","contact","feedback"].includes(h))page(h);
  else home();
 }
@@ -904,7 +962,12 @@ const setHash=h=>{if(location.hash==="#"+h)route();else location.hash=h};
 const go=h=>setHash((LANG=="en"?"en:":"")+h);
 
 document.addEventListener("click",e=>{
+ const ve=e.target.nodeType===1&&e.target.closest(".vemb");
+ if(ve){if(!ve.querySelector("iframe"))ve.innerHTML=ytFrame(ve.dataset.yt);return}
+ if(e.target.id=="vmodal"){closeVid();return}
  const el=e.target.nodeType===1&&e.target.closest("button,a");if(!el)return;
+ if(el.dataset.yt){openVid(el.dataset.yt,el.dataset.vt);return}
+ if(el.id=="vx"){closeVid();return}
  if(el.dataset.go){if(el.closest("#grid"))listY=scrollY;go(el.dataset.go)}
  else if(el.hasAttribute("data-app")){menu(false);installApp()}
  else if(el.id=="iosx"){$("#ios").classList.remove("on")}
@@ -934,7 +997,8 @@ addEventListener("hashchange",route);
 const editable=el=>el&&el.closest&&el.closest("input,select,textarea");
 addEventListener("keydown",e=>{
  if((e.ctrlKey||e.metaKey)&&["c","s","p","a","u"].includes(e.key.toLowerCase())&&!editable(e.target)){e.preventDefault();return}
- if(e.key=="Escape"){if($("#nav").classList.contains("open"))menu(false);if($("#v-flip").classList.contains("full"))toggleFull(false)}
+ if(e.key=="Enter"&&e.target.classList&&e.target.classList.contains("vemb")){e.target.click();return}
+ if(e.key=="Escape"){if($("#vmodal").classList.contains("on"))closeVid();if($("#nav").classList.contains("open"))menu(false);if($("#v-flip").classList.contains("full"))toggleFull(false)}
  if(pf&&$("#v-flip").classList.contains("on")){if(e.key=="ArrowRight")pf.flipNext();if(e.key=="ArrowLeft")pf.flipPrev()}
 });
 /* കോപ്പി / സേവ് തടയൽ */

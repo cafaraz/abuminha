@@ -105,6 +105,57 @@ def body_imgs(html):
     return re.sub(r'src="(/?uploads/[^"]+)"', lambda m: f'src="{resized(m.group(1), 1200)}" loading="lazy"', html)
 
 
+YT_RE = re.compile(r"(?:youtube\.com/(?:watch\?(?:[^\s\"<]*&(?:amp;)?)?v=|shorts/|live/|embed/)|youtu\.be/)([A-Za-z0-9_-]{11})")
+FB_RE = re.compile(r"^https?://(?:www\.|m\.|web\.)?(?:facebook\.com|fb\.watch|fb\.com)/", re.I)
+
+
+def video_info(url):
+    """YouTube / Facebook ലിങ്കിൽ നിന്ന് വിവരം. മറ്റൊന്നാണെങ്കിൽ None."""
+    url = str(url or "").strip()
+    m = YT_RE.search(url)
+    if m:
+        return {"kind": "yt", "yt": m.group(1), "href": f"https://www.youtube.com/watch?v={m.group(1)}",
+                "thumb": f"https://i.ytimg.com/vi/{m.group(1)}/hqdefault.jpg"}
+    if FB_RE.match(url):
+        return {"kind": "fb", "href": url, "thumb": ""}
+    return None
+
+
+def body_embeds(html):
+    """ലേഖനത്തിൽ ഒറ്റവരിയായി ചേർത്ത YouTube / Facebook ലിങ്കുകൾ വീഡിയോ ബോക്സ് ആക്കുന്നു.
+    വീഡിയോ YouTube-ൽ നിന്ന് നേരിട്ട് പ്ലേ ആകും — നമ്മുടെ സ്റ്റോറേജ് ഉപയോഗിക്കുന്നില്ല."""
+    def rep(m):
+        url = m.group(1) or m.group(2)
+        v = video_info(url.replace("&amp;", "&"))
+        if not v:
+            return m.group(0)
+        if v["kind"] == "yt":
+            return (f'<div class="vemb" data-yt="{v["yt"]}" role="button" tabindex="0" aria-label="വീഡിയോ പ്ലേ ചെയ്യുക">'
+                    f'<img src="{v["thumb"]}" alt="" loading="lazy"><span class="vplay"></span></div>')
+        return (f'<a class="fbemb" href="{v["href"]}" target="_blank" rel="noopener">'
+                f'<span class="fbi">f</span><span><b>Facebook</b><small>പോസ്റ്റ് Facebook-ൽ തുറക്കാൻ ക്ലിക്ക് ചെയ്യുക</small></span></a>')
+    return re.sub(r'<p>\s*(?:<a href="(https?://[^"]+)">[^<]*</a>|(https?://[^\s<]+))\s*</p>', rep, html)
+
+
+def build_videos():
+    out = []
+    folder = ROOT / "content/videos"
+    for p in sorted(folder.glob("*.yml")) if folder.exists() else []:
+        d = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+        if not released(d):
+            continue
+        v = video_info(d.get("url"))
+        if not v:
+            print(f"വീഡിയോ {p.stem}: ലിങ്ക് മനസ്സിലായില്ല, ഒഴിവാക്കി")
+            continue
+        img = resized(d.get("image"), 640) if d.get("image") else ""
+        out.append(dict(v, id=p.stem, thumb=img or v["thumb"],
+                        title=str(d.get("title") or d.get("title_en") or ""), title_en=str(d.get("title_en") or ""),
+                        desc=str(d.get("desc") or ""), date=str(as_date(d.get("release_date")) or "")))
+    out.sort(key=lambda x: (x["date"], x["id"]), reverse=True)
+    return out
+
+
 def build_articles():
     out = []
     for p in sorted((ROOT / "content/articles").glob("*.md")):
@@ -120,14 +171,14 @@ def build_articles():
             "id": p.stem, "lang": lang, "both": bool(d.get("both_sections")), "cats": list(dict.fromkeys(cats)),
             "title": d.get("title") or d.get("title_en") or "", "desc": d.get("desc") or "",
             "title_en": d.get("title_en") or "", "desc_en": d.get("desc_en") or "",
-            "html_en": body_imgs(md(d.get("body_en", ""))) if lang != "ml" else "",
+            "html_en": body_embeds(body_imgs(md(d.get("body_en", "")))) if lang != "ml" else "",
             "img": resized(d.get("image"), 1200), "thumb": resized(d.get("image"), 480),
             "cap": str(d.get("image_caption") or "").strip(),
             "written": written(d.get("written")), "context": str(d.get("context") or "").strip(),
             "author": str(d.get("author") or "").strip(), "author_info": str(d.get("author_info") or "").strip(),
             "cat": main, "sub": d.get("sub") or "",
             "date": str(as_date(d.get("release_date")) or as_date(d.get("date")) or ""),
-            "html": body_imgs(md(body)),
+            "html": body_embeds(body_imgs(md(body))),
         })
     return out
 
@@ -150,7 +201,7 @@ def build_books():
             "title": d.get("title", ""), "desc": d.get("desc", ""),
             "cover": d.get("cover") or "", "total": len(chapters),
             "next": str(upcoming[0]) if upcoming else "",
-            "chapters": [{"t": c.get("title", ""), "html": md(c.get("body", ""))} for c in live],
+            "chapters": [{"t": c.get("title", ""), "html": body_embeds(body_imgs(md(c.get("body", ""))))} for c in live],
         })
     return out
 
@@ -273,12 +324,13 @@ def main():
         "articles": build_articles(),
         "books": build_books(),
         "flipbooks": build_flipbooks(),
+        "videos": build_videos(),
         "built": str(TODAY),
     }
     (OUT / "data.js").write_text(
         "window.LIB=" + json.dumps(lib, ensure_ascii=False) + ";", encoding="utf-8")
     print(f"ലേഖനങ്ങൾ {len(lib['articles'])}, പുസ്തകങ്ങൾ {len(lib['books'])}, "
-          f"ഫ്ലിപ്പ് ബുക്കുകൾ {len(lib['flipbooks'])}")
+          f"ഫ്ലിപ്പ് ബുക്കുകൾ {len(lib['flipbooks'])}, വീഡിയോകൾ {len(lib['videos'])}")
 
 
 if __name__ == "__main__":

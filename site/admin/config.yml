@@ -80,10 +80,29 @@ collections:
       - {label: "ചിത്രത്തിന്റെ അടിക്കുറിപ്പ് (വേണമെങ്കിൽ)", name: image_caption, widget: string, required: false}
       - {label: "പ്രസിദ്ധീകരിക്കുക", name: publish, widget: boolean, default: false, hint: "ഓഫ് ആണെങ്കിൽ വായനക്കാർക്ക് കാണില്ല (ഡ്രാഫ്റ്റ്)."}
       - {label: "റിലീസ് തീയതി", name: release_date, widget: datetime, required: false, format: "YYYY-MM-DD", date_format: "DD-MM-YYYY", time_format: false, hint: "ഒഴിച്ചിട്ടാൽ ഉടനെ. ഭാവി തീയതി കൊടുത്താൽ ആ ദിവസം സ്വയം വരും."}
-      - {label: "ഉള്ളടക്കം (മലയാളം)", name: body, widget: markdown, required: false}
+      - {label: "ഉള്ളടക്കം (മലയാളം)", name: body, widget: markdown, required: false, hint: "ചിത്രം ചേർക്കാൻ: എഡിറ്ററിലെ + ബട്ടൺ → Image. വീഡിയോ ചേർക്കാൻ: YouTube അല്ലെങ്കിൽ Facebook ലിങ്ക് ഒരു വരിയിൽ ഒറ്റയ്ക്ക് പേസ്റ്റ് ചെയ്യുക (മുകളിലും താഴെയും ഒരു വരി ഒഴിച്ചിടുക). സൈറ്റിൽ അത് വീഡിയോ ബോക്സ് ആയി വരും."}
       - {label: "English title", name: title_en, widget: string, required: false}
       - {label: "English short description", name: desc_en, widget: text, required: false}
-      - {label: "English content", name: body_en, widget: markdown, required: false}
+      - {label: "English content", name: body_en, widget: markdown, required: false, hint: "ചിത്രം ചേർക്കാൻ: എഡിറ്ററിലെ + ബട്ടൺ → Image. വീഡിയോ ചേർക്കാൻ: YouTube അല്ലെങ്കിൽ Facebook ലിങ്ക് ഒരു വരിയിൽ ഒറ്റയ്ക്ക് പേസ്റ്റ് ചെയ്യുക (മുകളിലും താഴെയും ഒരു വരി ഒഴിച്ചിടുക). സൈറ്റിൽ അത് വീഡിയോ ബോക്സ് ആയി വരും."}
+
+  - name: videos
+    label: "വീഡിയോകൾ (YouTube / Facebook)"
+    label_singular: "വീഡിയോ"
+    folder: content/videos
+    create: true
+    extension: yml
+    format: yml
+    slug: "{{year}}{{month}}{{day}}{{hour}}{{minute}}{{second}}"
+    summary: "{{title}}  ·  പ്രസിദ്ധീകരിച്ചോ: {{publish}}"
+    sortable_fields: ["title", "release_date"]
+    fields:
+      - {label: "വീഡിയോ / പോസ്റ്റ് ലിങ്ക്", name: url, widget: string, pattern: ['(youtube\.com|youtu\.be|facebook\.com|fb\.watch|fb\.com)', "YouTube അല്ലെങ്കിൽ Facebook ലിങ്ക് മാത്രം"], hint: "YouTube-ലോ Facebook-ലോ Share → Copy link അമർത്തി ഇവിടെ പേസ്റ്റ് ചെയ്യുക. വീഡിയോ അവിടെ നിന്ന് നേരിട്ട് പ്ലേ ആകും — നമ്മുടെ സ്റ്റോറേജ് ഉപയോഗിക്കില്ല."}
+      - {label: "തലക്കെട്ട്", name: title, widget: string}
+      - {label: "English title (വേണമെങ്കിൽ)", name: title_en, widget: string, required: false, hint: "English വിഭാഗത്തിൽ ഈ പേര് കാണിക്കും. ഒഴിച്ചിട്ടാൽ മലയാളം തലക്കെട്ട്."}
+      - {label: "ചെറിയ വിവരണം (വേണമെങ്കിൽ)", name: desc, widget: text, required: false}
+      - {label: "ചിത്രം (Facebook-ന് മാത്രം, വേണമെങ്കിൽ)", name: image, widget: image, required: false, hint: "YouTube-ന്റെ ചിത്രം തനിയെ വരും. Facebook പോസ്റ്റിന് ഒരു ചിത്രം (സ്ക്രീൻഷോട്ട്) ചേർത്താൽ ബോക്സ് ഭംഗിയാകും."}
+      - {label: "പ്രസിദ്ധീകരിക്കുക", name: publish, widget: boolean, default: true, hint: "ഓഫ് ആണെങ്കിൽ സൈറ്റിൽ കാണില്ല."}
+      - {label: "തീയതി", name: release_date, widget: datetime, required: false, format: "YYYY-MM-DD", date_format: "DD-MM-YYYY", time_format: false, hint: "പുതിയ തീയതിയുള്ളത് ആദ്യം വരും. ഭാവി തീയതി കൊടുത്താൽ ആ ദിവസം സ്വയം വരും."}
 
   - name: books
     label: "പുസ്തകങ്ങൾ (അധ്യായങ്ങളായി)"
@@ -115,7 +134,7 @@ collections:
           - {label: "അധ്യായത്തിന്റെ പേര്", name: title, widget: string}
           - {label: "പ്രസിദ്ധീകരിക്കുക", name: publish, widget: boolean, default: false, hint: "പ്രൂഫ് റീഡിങ് കഴിഞ്ഞാൽ ഓൺ ആക്കുക."}
           - {label: "റിലീസ് തീയതി", name: release_date, widget: datetime, required: false, format: "YYYY-MM-DD", date_format: "DD-MM-YYYY", time_format: false, hint: "ഒഴിച്ചിട്ടാൽ ഉടനെ."}
-          - {label: "ഉള്ളടക്കം", name: body, widget: markdown}
+          - {label: "ഉള്ളടക്കം", name: body, widget: markdown, hint: "ചിത്രം ചേർക്കാൻ: എഡിറ്ററിലെ + ബട്ടൺ → Image. വീഡിയോ ചേർക്കാൻ: YouTube അല്ലെങ്കിൽ Facebook ലിങ്ക് ഒരു വരിയിൽ ഒറ്റയ്ക്ക് പേസ്റ്റ് ചെയ്യുക (മുകളിലും താഴെയും ഒരു വരി ഒഴിച്ചിടുക). സൈറ്റിൽ അത് വീഡിയോ ബോക്സ് ആയി വരും."}
 
   - name: flipbooks
     label: "ചിത്ര പുസ്തകങ്ങൾ (PDF ഫ്ലിപ്പ് ബുക്ക്)"
