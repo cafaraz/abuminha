@@ -173,6 +173,15 @@ collections:
           - {label: "🔒 സൈറ്റ് താൽക്കാലികമായി ഓഫ് ചെയ്യുക (മെയിന്റനൻസ് മോഡ്)", name: maintenance, widget: boolean, default: false, required: false, hint: "ഓൺ ആക്കി Publish ചെയ്താൽ 2–3 മിനിറ്റിനകം വായനക്കാർക്ക് ലേഖനങ്ങളൊന്നും കാണില്ല, താഴെയുള്ള അറിയിപ്പ് മാത്രം. അഡ്മിൻ പതിവുപോലെ പ്രവർത്തിക്കും. തിരികെ ഓഫ് ആക്കി Publish ചെയ്താൽ സൈറ്റ് പഴയപോലെ വരും."}
           - {label: "ഓഫ് ആയിരിക്കുമ്പോൾ കാണിക്കേണ്ട അറിയിപ്പ്", name: maintenance_message, widget: text, required: false, default: "സൈറ്റിൽ ചില മിനുക്കുപണികൾ നടക്കുകയാണ്.\nഅൽപ്പസമയത്തിനകം തിരിച്ചുവരും, ഇൻശാ അല്ലാഹ്.", hint: "ഒഴിച്ചിട്ടാൽ ഈ സാധാരണ അറിയിപ്പ് കാണിക്കും."}
           - {label: "അറിയിപ്പ് (English, വേണമെങ്കിൽ)", name: maintenance_message_en, widget: text, required: false, default: "The site is being updated and will be back shortly."}
+          - label: "ഹോം പേജ് ആദ്യം തുറക്കുമ്പോൾ കാണിക്കേണ്ട ഭാഷ"
+            name: default_lang
+            widget: select
+            default: ml
+            required: false
+            options:
+              - {label: "മലയാളം", value: ml}
+              - {label: "English", value: en}
+            hint: "സൈറ്റ് വിലാസം മാത്രം തുറക്കുന്നവർക്ക് ആദ്യം ഈ ഭാഷയിലുള്ള ഹോം പേജ് കാണും. മുകളിലെ ഭാഷാ ബട്ടൺ വഴി മറ്റേ ഭാഷയിലേക്ക് എപ്പോഴും മാറാം."
           - {label: "സൈറ്റിന്റെ പേര്", name: site_name, widget: string}
           - {label: "ഉപശീർഷകം", name: tagline, widget: string}
           - {label: "ലോഗോ (മുകളിൽ)", name: logo, widget: image, required: false, hint: "പശ്ചാത്തലമില്ലാത്ത PNG, കുറഞ്ഞത് 500×500 px. ഒഴിച്ചിട്ടാൽ താൽക്കാലിക ലോഗോ."}

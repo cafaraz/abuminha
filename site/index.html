@@ -678,6 +678,7 @@ function applyLang(){
   +`<button data-go="videos" data-k="videos">${t("videos")}</button>`
   +`<button class="lg" data-lang>${t("langBtn")}</button>`+(appOK()?`<button class="lg" data-app>📲 ${t("appBtn")}</button>`:"");
  $("#lbtn").textContent=t("langBtn");
+ document.querySelectorAll('a.brand,#flogo').forEach(a=>a.setAttribute("href",en?"#en:home":"#home"));
  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
  document.querySelectorAll("[data-tp]").forEach(e=>e.placeholder=t(e.dataset.tp));
  $("#ffs").innerHTML=`⛶<i> ${t("full")}</i>`;
@@ -946,6 +947,7 @@ if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWor
 /* ---- routing: ഇംഗ്ലീഷ് പേജുകൾ #en:... ---- */
 function route(){
  let h=decodeURIComponent(location.hash.slice(1));
+ if(!h&&S.default_lang=="en")h="en:home"; /* അഡ്മിനിൽ തിരഞ്ഞെടുത്ത ആദ്യ ഭാഷ */
  const L2=h.startsWith("en:")?"en":"ml";if(L2=="en")h=h.slice(3);
  if(L2!=LANG||!document.body.dataset.ready){LANG=L2;document.body.dataset.ready=1;sub=null;q="";$("#q").value="";applyLang()}
  const [kind,id,n]=h.split("-");
