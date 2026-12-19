@@ -219,6 +219,31 @@ def build_icons(logo):
         im.convert("RGB").save(folder / name)
 
 
+def build_maintenance(s):
+    """മെയിന്റനൻസ് മോഡ്: രചനകളൊന്നും സൈറ്റിലേക്ക് പോകില്ല.
+    വായനക്കാർക്ക് ഒരു അറിയിപ്പ് പേജ് മാത്രം; അഡ്മിൻ പതിവുപോലെ പ്രവർത്തിക്കും."""
+    import html
+    keep = {s.get("logo"), s.get("logo_footer")}
+    up = OUT / "uploads"
+    if up.exists():  # ലോഗോ ഒഴികെ ചിത്രങ്ങളൊന്നും വേണ്ട
+        for f in list(up.rglob("*")):
+            if f.is_file() and str(f.relative_to(OUT)).replace("\\", "/") not in keep:
+                f.unlink()
+    shutil.rmtree(OUT / "vendor", ignore_errors=True)
+    e = lambda x: html.escape(str(x or ""))
+    msg = s.get("maintenance_message") or "സൈറ്റിൽ ചില മിനുക്കുപണികൾ നടക്കുകയാണ്.\nഅൽപ്പസമയത്തിനകം തിരിച്ചുവരും, ഇൻശാ അല്ലാഹ്."
+    msg_en = s.get("maintenance_message_en") or ""
+    page = (ROOT / "site/maintenance.html").read_text(encoding="utf-8")
+    page = (page.replace("{{SITE}}", e(s.get("site_name") or "അബുമിൻഹ"))
+            .replace("{{TAGLINE}}", e(s.get("tagline")))
+            .replace("{{LOGO}}", f'<img class="logo" src="{e(s.get("logo"))}" alt="">' if s.get("logo") else "")
+            .replace("{{MSG}}", e(msg).strip())
+            .replace("{{MSG_EN}}", f'<p class="en" lang="en">{e(msg_en).strip()}</p>' if str(msg_en).strip() else ""))
+    (OUT / "index.html").write_text(page, encoding="utf-8")
+    (OUT / "data.js").write_text("window.LIB={};", encoding="utf-8")
+    print("മെയിന്റനൻസ് മോഡ് ഓൺ: വായനക്കാർക്ക് അറിയിപ്പ് പേജ് മാത്രം.")
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -239,6 +264,10 @@ def main():
     for k in ("logo", "logo_footer", "hero_image"):
         s[k] = str(s.get(k) or "").lstrip("/")
     build_icons(s.get("logo"))
+    (OUT / "maintenance.html").unlink(missing_ok=True)
+    if s.get("maintenance") is True:
+        build_maintenance(s)
+        return
     lib = {
         "settings": s,
         "articles": build_articles(),
