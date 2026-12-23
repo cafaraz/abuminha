@@ -1,3 +1,4 @@
+default_lang: ml
 site_name: അബുമിൻഹ
 tagline: എഴുത്തുപുര
 logo: /uploads/logo-top.png
@@ -14,12 +15,12 @@ hero_text_en: Ideas, convictions and writings I have penned over the years —
 hero_button_en: Start reading
 hero_image: /uploads/middle_image.png
 popular:
-  - "20261115100001"
-  - "20261115100002"
   - "20261115100003"
-  - "20261115100004"
-  - "20261115100005"
-  - "20261115100006"
+  - "20261223233000"
+  - "20261223220000"
+  - "20261205110001"
+  - "20261205110002"
+  - "20261205110003"
 facebook: https://www.facebook.com/abuminha.fathima
 youtube: https://www.youtube.com/@ESKAYFAMILY
 linkedin: https://www.linkedin.com/in/faraz-c-a-803033361/
