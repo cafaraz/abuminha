@@ -16,3 +16,9 @@
 /media/*
   X-Robots-Tag: noindex
   Access-Control-Allow-Origin: *
+/yt.html
+  ! X-Frame-Options
+  X-Robots-Tag: noindex
+/yt
+  ! X-Frame-Options
+  X-Robots-Tag: noindex

@@ -825,7 +825,7 @@ function startMusic(){}  // no cover music: the narration speaks instead
 function ding(){}
 function openVideo(f){narPause();
  var local0=VIDEOS[f]?blobOf(VIDEOS[f],'video/mp4'):null;
- if(YT[f]&&!(navigator.onLine===false&&local0)){var id=YT[f];ov.innerHTML='<div class="ytwrap"><div class="ytbox"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3" title="Video" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a class="ytopen" href="https://youtu.be/'+id+'" target="_blank" rel="noopener">If the video does not play, open it on YouTube ↗</a></div>';ov.classList.add('on');return;}
+ if(YT[f]&&!(navigator.onLine===false&&local0)){var id=YT[f];ov.innerHTML='<div class="ytwrap"><div class="ytbox"><iframe src="https://abuminha.pages.dev/yt.html?v='+id+'" title="Video" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a class="ytopen" href="https://youtu.be/'+id+'" target="_blank" rel="noopener">If the video does not play, open it on YouTube ↗</a></div>';ov.classList.add('on');return;}
  ov.innerHTML='';var v=document.createElement('video');v.src=local0||f;v.controls=true;v.autoplay=true;v.playsInline=true;
  v.setAttribute('controlsList','nodownload');v.oncontextmenu=function(e){e.preventDefault();};
  ov.appendChild(v);ov.classList.add('on');}
