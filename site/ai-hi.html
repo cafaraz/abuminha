@@ -240,7 +240,7 @@ body:hover #nav{opacity:.85}
 #help{position:fixed;left:16px;bottom:14px;font:14px Inter,Arial,sans-serif;color:#7D8597;opacity:0;transition:opacity .3s;z-index:21}
 body:hover #help{opacity:1}
 
-</style></head><body data-clean>
+</style></head><body data-clean><div id="loadmsg" style="position:fixed;inset:0;z-index:99;background:#0A0D14;color:#EEF1F6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:600 20px Inter,Arial,sans-serif;text-align:center;padding:24px"><div style="font-size:clamp(22px,5vw,34px)">AI + HI: From Letraset to AI</div><div style="color:#AAB3C2">Loading the presentation…<br>Please wait a few seconds.</div></div>
 <div id="stage">
 <section id="cover" class="dark spread nofoot" data-transition="fade">
 <div class="cmyk rise"><div class="k-c"></div><div class="k-m"></div><div class="k-y"></div><div class="k-k"></div></div>
@@ -484,7 +484,7 @@ body:hover #help{opacity:1}
 <div id="bar"></div><div id="tbar"></div><div class="tmark" style="left:66.67%" title="Slides 1-9 done by minute 10"></div><div class="tmark" style="left:43.33%" title="Slides 10-20 done by minute 17"></div><div id="tlabel"></div><div id="clock"></div>
 <div id="notes"></div>
 <div id="help">← → or mouse click: move · F full screen · M cover music · number + wait: jump</div>
-<div id="nav"><button id="bmusic" title="Cover music (M)">♪ Music</button><button id="bding">Slide sound: on</button><button id="bmouse">Mouse click: on</button><button id="bvoice" title="Pause or play the voice">▶ Voice</button><button id="prev" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button><button id="fs">Full screen</button></div>
+<div id="nav"><button id="bmusic" title="Cover music (M)">♪ Music</button><button id="bding">Slide sound: on</button><button id="bmouse">Mouse click: on</button><button id="prev" aria-label="Previous slide">← Previous</button><button id="bvoice" title="Pause or play the voice">▶ Voice</button><button id="next" aria-label="Next slide">Next →</button><button id="fs">Full screen</button></div>
 <script id="notes-data" type="application/json">["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]</script>
 <script>(function(){
 var CLEAN=document.body.hasAttribute('data-clean');
@@ -848,8 +848,10 @@ var BG=new Audio();BG.volume=0.3;
 function bgTune(){if(cur===N-1&&narOn){if(!BG.src)BG.src=blobOf('m-tune','audio/mp4');BG.currentTime=0;BG.play().catch(function(){});}else BG.pause();}
 function showHint(){[].forEach.call(S[cur].querySelectorAll('[data-open],[data-video],[data-phone],[data-go]'),function(el){el.classList.add('tap-pulse');});if(cur>=N-1)return;document.getElementById('next').classList.add('pulse');var h=document.getElementById('nexthint');if(h)h.classList.add('on');}
 NAR.onended=showHint;
+function fit(){var W=document.documentElement.clientWidth,IH=document.documentElement.clientHeight;var bh=(IH>W)?Math.max(72,Math.min(96,IH*.09)):Math.max(52,Math.min(72,IH*.12));document.documentElement.style.setProperty('--barh',bh+'px');var H=IH-bh,k=Math.min(W/1920,H/1080);stage.style.transform='translate('+((W-1920*k)/2)+'px,'+((H-1080*k)/2)+'px) scale('+k+')';}
+fit();addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,300);});
 (function(f){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f();})(function(){
-var st=document.getElementById('shstart');
+var lm=document.getElementById('loadmsg');if(lm)lm.remove();var st=document.getElementById('shstart');
 ['click','touchstart','touchend','mousedown','contextmenu'].forEach(function(t){st.addEventListener(t,function(e){e.stopPropagation();if(t==='contextmenu')e.preventDefault();});});
 document.getElementById('startbtn').onclick=function(e){e.stopPropagation();narOn=true;st.remove();narrate();};
 document.getElementById('startquiet').onclick=function(e){e.stopPropagation();narOn=false;st.remove();document.getElementById('bvoice').style.display='none';};
@@ -869,22 +871,28 @@ var h=parseInt((location.hash||'').slice(1),10);S[0].classList.add('on');show(h?
 })();
 </script>
 <style>
-#tbar,.tmark,#clock,#bmusic,#bding,#help{display:none!important}
-#shstart{position:fixed;inset:0;z-index:60;background:rgba(10,13,20,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#EEF1F6;font-family:Inter,Arial,sans-serif;text-align:center;padding:20px}
+html,body{overflow:hidden!important;width:100%;height:100%;margin:0}
+#stage{will-change:transform}
+#tbar,.tmark,#tlabel,#clock,#bmusic,#bding,#help,#bmouse,#fs{display:none!important}
+#nav{left:0!important;right:0!important;bottom:0!important;height:var(--barh,64px);opacity:1!important;gap:10px!important;padding:8px 10px calc(8px + env(safe-area-inset-bottom));box-sizing:border-box;background:#0E131D;border-top:1px solid #2A3244;align-items:stretch}
+#nav button{flex:1;font:700 clamp(15px,4vw,22px) Inter,Arial,sans-serif!important;white-space:nowrap;border-radius:12px!important;padding:0 8px!important;display:flex;align-items:center;justify-content:center}
+#nav #next{flex:1.6;background:#2BB0DB!important;color:#0B1220!important;border-color:#2BB0DB!important}
+#nav #bvoice{flex:.9;min-width:0}
+#shstart{position:fixed;inset:0;z-index:60;overflow:auto;justify-content:safe center!important;background:rgba(10,13,20,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#EEF1F6;font-family:Inter,Arial,sans-serif;text-align:center;padding:20px}
 #shstart h1{margin:0;font-size:clamp(26px,5vw,48px)}#shstart p{margin:0;color:#AAB3C2;font-size:clamp(14px,2.4vw,20px);max-width:620px}
 #startquiet{font:600 clamp(16px,2.6vw,22px) Inter,Arial,sans-serif;background:transparent;color:#EEF1F6;border:2px solid #6B7488;border-radius:40px;padding:12px 28px;cursor:pointer}
 #startbtn{font:700 clamp(18px,3vw,26px) Inter,Arial,sans-serif;background:#2BB0DB;color:#0B1220;border:0;border-radius:40px;padding:14px 34px;cursor:pointer}
 #next.pulse{animation:npulse 1.2s ease-in-out infinite;background:#2BB0DB!important;color:#0B1220!important}
 @keyframes npulse{50%{box-shadow:0 0 0 10px rgba(43,176,219,.0),0 0 18px 4px rgba(43,176,219,.8)}}
-#nexthint{position:fixed;right:16px;bottom:64px;z-index:22;font:600 16px Inter,Arial,sans-serif;color:#0B1220;background:#2BB0DB;padding:8px 14px;border-radius:20px;opacity:0;transform:translateY(8px);transition:.4s;pointer-events:none}
+#nexthint{position:fixed;right:16px;bottom:calc(var(--barh,64px) + 12px);z-index:22;font:600 16px Inter,Arial,sans-serif;color:#0B1220;background:#2BB0DB;padding:8px 14px;border-radius:20px;opacity:0;transform:translateY(8px);transition:.4s;pointer-events:none}
 #nexthint.on{opacity:1;transform:none}
-#bvoice{min-width:96px}
 .tap-pulse{animation:tpulse 1.2s ease-in-out infinite!important;border-radius:14px}
 @keyframes tpulse{0%,100%{box-shadow:0 0 0 0 rgba(242,194,48,0)}50%{box-shadow:0 0 0 6px rgba(242,194,48,.95),0 0 28px 8px rgba(242,194,48,.55)}}
 .galbtn{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:80px;border:0;border-radius:12px;background:rgba(255,255,255,.18);color:#fff;font-size:44px;cursor:pointer;z-index:3}
 .galbtn.l{left:10px}.galbtn.r{right:10px}.galx{position:absolute;top:12px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;font-size:22px;cursor:pointer;z-index:3}
 #rot{display:none}
 #thankyou .qr-card{cursor:pointer}
+@media (max-height:480px){#shstart{gap:10px}#shstart h1{font-size:24px}#shstart p{font-size:14px}#startbtn,#startquiet{font-size:17px;padding:10px 22px}}
 @media (orientation:portrait) and (max-width:700px){#rot{display:block;position:fixed;left:0;right:0;top:8px;z-index:21;text-align:center;font:600 13px Inter,Arial,sans-serif;color:#AAB3C2}}
 </style>
 <div id="rot">↻ Turn your phone sideways for a bigger view</div>
