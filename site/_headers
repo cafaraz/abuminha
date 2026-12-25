@@ -9,3 +9,7 @@
   Content-Type: application/manifest+json
 /data.js
   Cache-Control: no-cache
+/ai-hi.html
+  X-Robots-Tag: noindex
+/ai-hi
+  X-Robots-Tag: noindex
