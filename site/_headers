@@ -13,3 +13,6 @@
   X-Robots-Tag: noindex
 /ai-hi
   X-Robots-Tag: noindex
+/media/*
+  X-Robots-Tag: noindex
+  Access-Control-Allow-Origin: *
