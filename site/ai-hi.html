@@ -818,14 +818,15 @@ function gzPage(id,cb){var el=document.getElementById(id);if(!el)return;if(el._u
   t=t.replace(/<head([^>]*)>/i,'<head$1><script>document.addEventListener("contextmenu",function(e){e.preventDefault()});</'+'script>');
   el._u=t;cb(t);});}
 var VIDEOS={'Daily_Routine_APK_Video.mp4':'m-routine','ANTI-BULLYING_VIDEO.mp4':'m-anti'};
-var VURL={'ANTI-BULLYING_VIDEO.mp4':'https://abuminha.pages.dev/media/anti-bullying.mp4'};
+var YT={'The_Drizzle_Musical_Video.mp4':'EgpcreJWpc4','ANTI-BULLYING_VIDEO.mp4':'BYQdTFBB-ac'};
 var LINKS={'The_Drizzle_Musical_Video.mp4':'https://youtu.be/EgpcreJWpc4'};
 var PAGES={'Hisab_Book_Demo_v1.2.html':'m-hisab','PDF_Flipbook_Maker_v2.0_English.html':'m-conv'};
 function startMusic(){}  // no cover music: the narration speaks instead
 function ding(){}
 function openVideo(f){narPause();
- if(LINKS[f]){window.open(LINKS[f],'_blank');return;}
- ov.innerHTML='';var v=document.createElement('video');var local=VIDEOS[f]?blobOf(VIDEOS[f],'video/mp4'):null;if(VURL[f]&&navigator.onLine!==false){v.src=VURL[f];if(local)v.onerror=function(){v.onerror=null;v.src=local;v.play().catch(function(){});};}else v.src=local||f;v.controls=true;v.autoplay=true;v.playsInline=true;
+ var local0=VIDEOS[f]?blobOf(VIDEOS[f],'video/mp4'):null;
+ if(YT[f]&&!(navigator.onLine===false&&local0)){var id=YT[f];ov.innerHTML='<div class="ytwrap"><div class="ytbox"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3" title="Video" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a class="ytopen" href="https://youtu.be/'+id+'" target="_blank" rel="noopener">If the video does not play, open it on YouTube ↗</a></div>';ov.classList.add('on');return;}
+ ov.innerHTML='';var v=document.createElement('video');v.src=local0||f;v.controls=true;v.autoplay=true;v.playsInline=true;
  v.setAttribute('controlsList','nodownload');v.oncontextmenu=function(e){e.preventDefault();};
  ov.appendChild(v);ov.classList.add('on');}
 var FLIP='Digital_Well-Being_Flipbook.html';
@@ -855,7 +856,7 @@ NAR.onended=showHint;
 function fit(){var W=document.documentElement.clientWidth,IH=document.documentElement.clientHeight;var bh=(IH>W)?Math.max(72,Math.min(96,IH*.09)):Math.max(52,Math.min(72,IH*.12));document.documentElement.style.setProperty('--barh',bh+'px');var H=IH-bh,k=Math.min(W/1920,H/1080);scrollTo(0,0);stage.style.transform='translate('+((W-1920*k)/2)+'px,'+((H-1080*k)/2)+'px) scale('+k+')';}
 fit();addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,300);});
 (function(f){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f();})(function(){
-[].forEach.call(document.querySelectorAll('img.playable'),function(im){var n=document.createElement('span');n.className='tapnote';n.textContent=/Drizzle/.test(im.getAttribute('data-video'))?'\u25B6 Tap to watch on YouTube':'\u25B6 Tap to play the video';im.parentNode.appendChild(n);});var lm=document.getElementById('loadmsg');if(lm)lm.remove();var st=document.getElementById('shstart');
+[].forEach.call(document.querySelectorAll('img.playable'),function(im){var n=document.createElement('span');n.className='tapnote';n.textContent='\u25B6 Tap to play the video';im.parentNode.appendChild(n);});var lm=document.getElementById('loadmsg');if(lm)lm.remove();var st=document.getElementById('shstart');
 ['click','touchstart','touchend','mousedown','contextmenu'].forEach(function(t){st.addEventListener(t,function(e){e.stopPropagation();if(t==='contextmenu')e.preventDefault();});});
 document.getElementById('startbtn').onclick=function(e){e.stopPropagation();narOn=true;st.remove();narrate();vState();};
 var bv=document.getElementById('bvoice'),ba=document.getElementById('ball'),bf=document.getElementById('bfull');
@@ -875,7 +876,7 @@ document.addEventListener('fullscreenchange',fsLabel);document.addEventListener(
 var tx=null;document.addEventListener('touchstart',function(e){if(ov.classList.contains('on'))return;tx=e.touches[0].clientX;},{passive:true});
 document.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>60){if(dx<0)goNext();else show(cur-1);}},{passive:true});
 // QR on the Thank you slide: tap it to open The Drizzle on YouTube
-document.addEventListener('click',function(e){var q=e.target.closest&&e.target.closest('#thankyou .qr-card');if(q){e.preventDefault();e.stopPropagation();narPause();window.open(LINKS['The_Drizzle_Musical_Video.mp4'],'_blank');}},true);
+document.addEventListener('click',function(e){var q=e.target.closest&&e.target.closest('#thankyou .qr-card');if(q){e.preventDefault();e.stopPropagation();narPause();openVideo('The_Drizzle_Musical_Video.mp4');}},true);
 // Share edition: Next always goes straight to the next slide (no return to the menu)
 function goNext(){show(cur+1);}
 
@@ -906,6 +907,10 @@ html,body{overflow:hidden!important;width:100%;height:100%;margin:0}
 .galbtn.l{left:10px}.galbtn.r{right:10px}.galx{position:absolute;top:12px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;font-size:22px;cursor:pointer;z-index:3}
 #rot{display:none}
 #thankyou .qr-card{cursor:pointer}
+#ov .ytbox{position:relative;width:min(94vw,calc((100vh - 90px)*16/9));aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+#ov .ytbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#ov .ytwrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+#ov .ytopen{color:#AAB3C2;font:500 14px Inter,Arial,sans-serif;text-decoration:underline}
 .playbtn{left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;width:150px!important;height:150px!important;margin:-75px 0 0 -75px;background:#2BB0DB!important;border:5px solid #fff!important;box-shadow:0 6px 30px rgba(0,0,0,.5);animation:pbpulse 1.6s ease-in-out infinite}
 .playbtn::after{left:56px!important;top:37px!important;border-left:52px solid #fff!important;border-top:33px solid transparent!important;border-bottom:33px solid transparent!important}
 @keyframes pbpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
