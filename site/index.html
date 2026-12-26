@@ -279,6 +279,11 @@ article blockquote{margin:1.4em 0;padding:.6em 1.2em;border-left:3px solid var(-
 .stage{margin:0 auto;transition:transform .5s ease}
 .pg{background:#fff;overflow:hidden;position:relative}
 .pgi{position:absolute;inset:0;background:center/100% 100% no-repeat;pointer-events:none}
+/* നടുവിലെ ഷേഡ്: രണ്ട് പേജ് കാണുമ്പോൾ മാത്രം (pl ഇടത്, pr വലത്, pc കവർ) */
+.pg.pl::after,.pg.pr::after{content:"";position:absolute;inset:0;pointer-events:none}
+.pg.pr::after{background:linear-gradient(90deg,rgba(20,14,6,.42) 0,rgba(20,14,6,.24) 1.6%,rgba(20,14,6,.13) 4.5%,rgba(20,14,6,.05) 9%,rgba(20,14,6,0) 15%)}
+.pg.pl::after{background:linear-gradient(270deg,rgba(20,14,6,.36) 0,rgba(20,14,6,.2) 1.6%,rgba(20,14,6,.11) 4.5%,rgba(20,14,6,.04) 9%,rgba(20,14,6,0) 15%)}
+.pg.pc::after{background:linear-gradient(90deg,rgba(20,14,6,.3) 0,rgba(20,14,6,.06) 1.4%,rgba(20,14,6,.22) 2.6%,rgba(255,255,255,.12) 3.6%,rgba(255,255,255,0) 6%)}
 .pgsoon{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;color:#fff;background:var(--navy);outline:1px solid var(--gold);outline-offset:-14px}
 .pgsoon b{font:700 clamp(28px,5vw,42px) var(--hf);color:var(--gold2)}
 .pgsoon small{opacity:.8}
@@ -860,6 +865,7 @@ function buildFlip(start){
  const st=$("#stage");st.innerHTML="";const host=document.createElement("div");st.appendChild(host);
  host.innerHTML=f.pages.map((p,j)=>`<div class="pg" data-density="${j==0?"hard":"soft"}"><div class="pgi" data-src="${p.src}"></div></div>`).join("")
   +(more?`<div class="pg"><div class="pgsoon" style="${gv(k)}"><b>${t("cont")}</b><span>${esc(f.note)}</span><small>${f.pages.length} / ${f.total} ${t("pages")}</small></div></div>`:"");
+ if(innerWidth>760)[...host.children].forEach((e,j)=>e.classList.add(j?(j%2?"pl":"pr"):"pc"));
  const W=f.pages[0].w,H=f.pages[0].h,full=$("#v-flip").classList.contains("full");
  const spread=innerWidth>760;
  const par=st.parentElement,cs=getComputedStyle(par);
@@ -912,6 +918,10 @@ async function offline(){
 <style>*{box-sizing:border-box}body{margin:0;background:#141518;color:#fff;font:15px/1.5 system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none}
 h1{margin:0;padding:12px 16px;font-size:18px;font-weight:600;text-align:center;color:#e2c48a}#st{margin:0 auto;flex:none}.pg{background:#fff;overflow:hidden;position:relative}
 .pgi{position:absolute;inset:0;background:center/100% 100% no-repeat}.sn{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;background:#0e2c47;outline:1px solid #c9a25a;outline-offset:-14px}
+.pg.pl::after,.pg.pr::after{content:"";position:absolute;inset:0;pointer-events:none}
+.pg.pr::after{background:linear-gradient(90deg,rgba(20,14,6,.42) 0,rgba(20,14,6,.24) 1.6%,rgba(20,14,6,.13) 4.5%,rgba(20,14,6,.05) 9%,rgba(20,14,6,0) 15%)}
+.pg.pl::after{background:linear-gradient(270deg,rgba(20,14,6,.36) 0,rgba(20,14,6,.2) 1.6%,rgba(20,14,6,.11) 4.5%,rgba(20,14,6,.04) 9%,rgba(20,14,6,0) 15%)}
+.pg.pc::after{background:linear-gradient(90deg,rgba(20,14,6,.3) 0,rgba(20,14,6,.06) 1.4%,rgba(20,14,6,.22) 2.6%,rgba(255,255,255,.12) 3.6%,rgba(255,255,255,0) 6%)}
 .sn b{font-size:34px;color:#e2c48a}.c{display:flex;gap:16px;align-items:center;justify-content:center;padding:14px}.c button{border:0;border-radius:50%;width:50px;height:50px;background:#2b3a52;color:#fff;font-size:20px;cursor:pointer}
 .c span{min-width:70px;text-align:center}.ft{text-align:center;opacity:.55;font-size:12px;padding-bottom:10px}@media print{body{display:none}}</style></head>
 <body><h1></h1><div style="flex:1;display:flex;align-items:center;justify-content:center"><div id="st"></div></div><div class="c"><button id="p">←</button><span id="n"></span><button id="x">→</button></div><div class="ft">${esc(S.site_name)} ${esc(S.tagline)} · abuminha.pages.dev</div>
@@ -920,7 +930,7 @@ h1{margin:0;padding:12px 16px;font-size:18px;font-weight:600;text-align:center;c
 function b(s){const st=document.getElementById("st");if(pf){try{pf.destroy()}catch(e){}}st.innerHTML="";const h=document.createElement("div");st.appendChild(h);
 h.innerHTML=D.p.map((u,j)=>'<div class="pg" data-density="'+(j?"soft":"hard")+'"><div class="pgi" style="background-image:url('+u+')"></div></div>').join("")+(D.more?'<div class="pg"><div class="sn"><b>തുടരും…</b><span></span><small>'+D.n+' / '+D.total+'</small></div></div>':"");
 if(D.more)h.querySelector(".sn span").textContent=D.note;
-const sp=innerWidth>760,aH=innerHeight-130,aW=Math.min(innerWidth-16,1400),bw=Math.min(aW,(sp?2:1)*D.w/D.h*aH),pw=sp?bw/2:bw;st.style.width=bw+"px";
+const sp=innerWidth>760;if(sp)[...h.children].forEach((e,j)=>e.classList.add(j?(j%2?"pl":"pr"):"pc"));const aH=innerHeight-130,aW=Math.min(innerWidth-16,1400),bw=Math.min(aW,(sp?2:1)*D.w/D.h*aH),pw=sp?bw/2:bw;st.style.width=bw+"px";
 pf=new St.PageFlip(h,{width:Math.round(pw),height:Math.round(pw*D.h/D.w),size:"fixed",showCover:true,usePortrait:!sp,mobileScrollSupport:false,maxShadowOpacity:.45,flippingTime:700,startPage:s||0});
 pf.loadFromHTML(h.querySelectorAll(".pg"));const u=()=>{document.getElementById("n").textContent=Math.min(pf.getCurrentPageIndex()+1,D.n)+" / "+D.n};pf.on("flip",u);u()}
 b(0);document.getElementById("p").onclick=()=>pf.flipPrev();document.getElementById("x").onclick=()=>pf.flipNext();
