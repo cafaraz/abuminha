@@ -196,10 +196,20 @@ def build_books():
         upcoming = sorted(
             (as_date(c.get("release_date")) for c in chapters
              if c.get("publish") and as_date(c.get("release_date")) and not released(c)))
+        # ഏറ്റവും ഒടുവിൽ റിലീസ് ചെയ്ത ഭാഗം: കാർഡിന്റെ സ്ഥാനവും അടയാളവും ഇതനുസരിച്ച്
+        dates = [str(as_date(c.get("release_date")) or "") for c in live]
+        latest = max(range(len(live)), key=lambda i: (dates[i], i))
+        cats = [c for c in dict.fromkeys(d.get("topics") or []) if c in CATEGORIES]
+        try:
+            planned = int(d.get("planned") or 0)
+        except (TypeError, ValueError):
+            planned = 0
         out.append({
             "id": p.stem, "lang": d.get("lang") or "ml", "both": bool(d.get("both_sections")),
-            "title": d.get("title", ""), "desc": d.get("desc", ""),
-            "cover": d.get("cover") or "", "total": len(chapters),
+            "title": d.get("title", ""), "desc": d.get("desc") or "",
+            "series": d.get("type") == "series", "cats": cats,
+            "finished": bool(d.get("finished")), "date": dates[latest], "latest": latest,
+            "cover": d.get("cover") or "", "total": planned if planned >= len(live) else 0,
             "next": str(upcoming[0]) if upcoming else "",
             "chapters": [{"t": c.get("title", ""), "html": body_embeds(body_imgs(md(c.get("body", ""))))} for c in live],
         })

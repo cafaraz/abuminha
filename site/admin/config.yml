@@ -105,8 +105,8 @@ collections:
       - {label: "തീയതി", name: release_date, widget: datetime, required: false, format: "YYYY-MM-DD", date_format: "DD-MM-YYYY", time_format: false, hint: "പുതിയ തീയതിയുള്ളത് ആദ്യം വരും. ഭാവി തീയതി കൊടുത്താൽ ആ ദിവസം സ്വയം വരും."}
 
   - name: books
-    label: "പുസ്തകങ്ങൾ (അധ്യായങ്ങളായി)"
-    label_singular: "പുസ്തകം"
+    label: "പുസ്തകങ്ങളും ലേഖന പരമ്പരകളും (ഭാഗങ്ങളായി)"
+    label_singular: "പുസ്തകം / പരമ്പര"
     folder: content/books
     create: true
     extension: yml
@@ -124,6 +124,31 @@ collections:
           - {label: "മലയാളം", value: ml}
           - {label: "ഇംഗ്ലീഷ്", value: en}
       - {label: "മറ്റേ ഭാഷാ വിഭാഗത്തിലും കാണിക്കുക", name: both_sections, widget: boolean, default: false, required: false, hint: "ഓൺ ആക്കിയാൽ: മലയാളം രചന English വിഭാഗത്തിലും, English രചന മലയാളം വിഭാഗത്തിലും കാണും. ഓഫ് ആണെങ്കിൽ സ്വന്തം ഭാഷയുടെ വിഭാഗത്തിൽ മാത്രം."}
+      - label: "ഇനം"
+        name: type
+        widget: select
+        default: book
+        required: false
+        options:
+          - {label: "പുസ്തകം (അധ്യായങ്ങൾ)", value: book}
+          - {label: "ലേഖന പരമ്പര (ഭാഗങ്ങൾ)", value: series}
+      - label: "ഈ വിഷയ ടാബുകളിലും കാണിക്കുക (വേണമെങ്കിൽ)"
+        name: topics
+        widget: select
+        multiple: true
+        required: false
+        hint: "പുസ്തകങ്ങൾ ടാബിൽ എപ്പോഴും കാണും. ഇസ്ലാം, കായികം പോലുള്ള ടാബുകളിലും വരണമെങ്കിൽ ഇവിടെ തിരഞ്ഞെടുക്കുക."
+        options:
+          - {label: "ഇസ്ലാം", value: islam}
+          - {label: "ആദർശം", value: aadarsham}
+          - {label: "വചനാമൃതം", value: vachanam}
+          - {label: "രാഷ്ട്രീയം", value: politics}
+          - {label: "സമകാലികം", value: current}
+          - {label: "കായികം", value: sports}
+          - {label: "മൈ ഫാമിലി", value: family}
+          - {label: "അക്ഷരമുറ്റം (മറ്റുള്ളവരുടെ രചനകൾ)", value: kids}
+      - {label: "പൂർത്തിയായി", name: finished, widget: boolean, default: false, required: false, hint: "അവസാന ഭാഗവും ഇട്ടുകഴിഞ്ഞാൽ മാത്രം ഓൺ ആക്കുക. ഓഫ് ആയിരിക്കുമ്പോൾ വായനക്കാർക്ക് 'തുടരും' എന്ന് കാണും."}
+      - {label: "ആകെ എത്ര ഭാഗങ്ങൾ (തീർച്ചയുണ്ടെങ്കിൽ മാത്രം)", name: planned, widget: number, value_type: int, min: 1, required: false, hint: "അറിയില്ലെങ്കിൽ ഒഴിച്ചിടുക. ഒഴിച്ചിട്ടാൽ ആകെ എണ്ണം സൈറ്റിൽ എവിടെയും കാണിക്കില്ല."}
       - {label: "പുസ്തകം പ്രസിദ്ധീകരിക്കുക", name: publish, widget: boolean, default: false, hint: "ഓഫ് ആണെങ്കിൽ പുസ്തകം മുഴുവനായി മറഞ്ഞിരിക്കും."}
       - label: "അധ്യായങ്ങൾ"
         name: chapters
@@ -133,7 +158,7 @@ collections:
         fields:
           - {label: "അധ്യായത്തിന്റെ പേര്", name: title, widget: string}
           - {label: "പ്രസിദ്ധീകരിക്കുക", name: publish, widget: boolean, default: false, hint: "പ്രൂഫ് റീഡിങ് കഴിഞ്ഞാൽ ഓൺ ആക്കുക."}
-          - {label: "റിലീസ് തീയതി", name: release_date, widget: datetime, required: false, format: "YYYY-MM-DD", date_format: "DD-MM-YYYY", time_format: false, hint: "ഒഴിച്ചിട്ടാൽ ഉടനെ."}
+          - {label: "റിലീസ് തീയതി", name: release_date, widget: datetime, required: false, format: "YYYY-MM-DD", date_format: "DD-MM-YYYY", time_format: false, hint: "ഈ ഭാഗം ഇറക്കുന്ന തീയതി കൊടുക്കുക. ഇതനുസരിച്ചാണ് കാർഡ് സൈറ്റിന്റെ മുകളിൽ വരുന്നത്."}
           - {label: "ഉള്ളടക്കം", name: body, widget: markdown, hint: "ചിത്രം ചേർക്കാൻ: എഡിറ്ററിലെ + ബട്ടൺ → Image. വീഡിയോ ചേർക്കാൻ: YouTube അല്ലെങ്കിൽ Facebook ലിങ്ക് ഒരു വരിയിൽ ഒറ്റയ്ക്ക് പേസ്റ്റ് ചെയ്യുക (മുകളിലും താഴെയും ഒരു വരി ഒഴിച്ചിടുക). സൈറ്റിൽ അത് വീഡിയോ ബോക്സ് ആയി വരും."}
 
   - name: flipbooks
