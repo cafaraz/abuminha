@@ -156,7 +156,8 @@ collections:
         summary: "{{fields.title}}  ·  പ്രസിദ്ധീകരിച്ചോ: {{fields.publish}}  {{fields.release_date}}"
         collapsed: true
         fields:
-          - {label: "അധ്യായത്തിന്റെ പേര്", name: title, widget: string}
+          - {label: "ID", name: cid, widget: hidden, required: false}
+          - {label: "അധ്യായത്തിന്റെ പേര്", name: title, widget: string, hint: "വിഷയത്തിന്റെ പേര് മാത്രം മതി; ഭാഗം 1 എന്ന നമ്പർ വേണ്ട. ഭാഗങ്ങളുടെ ക്രമം മാറ്റാൻ ലിസ്റ്റിൽ വലിച്ചുനീക്കുക."}
           - {label: "പ്രസിദ്ധീകരിക്കുക", name: publish, widget: boolean, default: false, hint: "പ്രൂഫ് റീഡിങ് കഴിഞ്ഞാൽ ഓൺ ആക്കുക."}
           - {label: "റിലീസ് തീയതി", name: release_date, widget: datetime, required: false, format: "YYYY-MM-DD", date_format: "DD-MM-YYYY", time_format: false, hint: "ഈ ഭാഗം ഇറക്കുന്ന തീയതി കൊടുക്കുക. ഇതനുസരിച്ചാണ് കാർഡ് സൈറ്റിന്റെ മുകളിൽ വരുന്നത്."}
           - {label: "ഉള്ളടക്കം", name: body, widget: markdown, hint: "ചിത്രം ചേർക്കാൻ: എഡിറ്ററിലെ + ബട്ടൺ → Image. വീഡിയോ ചേർക്കാൻ: YouTube അല്ലെങ്കിൽ Facebook ലിങ്ക് ഒരു വരിയിൽ ഒറ്റയ്ക്ക് പേസ്റ്റ് ചെയ്യുക (മുകളിലും താഴെയും ഒരു വരി ഒഴിച്ചിടുക). സൈറ്റിൽ അത് വീഡിയോ ബോക്സ് ആയി വരും."}

@@ -6,6 +6,7 @@ content/ ഫോൾഡറിലെ ലേഖനങ്ങളും പുസ്ത
 അനുവദിച്ച പേജുകൾ മാത്രം ചിത്രങ്ങളാക്കുന്നു; PDF ഫയൽ സൈറ്റിൽ പോകില്ല.
 """
 import datetime
+import hashlib
 import json
 import shutil
 from pathlib import Path
@@ -183,6 +184,20 @@ def build_articles():
     return out
 
 
+def part_keys(live):
+    """ഓരോ ഭാഗത്തിനും മാറാത്ത ലിങ്ക് അടയാളം. അഡ്മിൻ സേവ് ചെയ്യുമ്പോൾ cid തനിയെ ചേരും;
+    ഇല്ലെങ്കിൽ പേരിൽ നിന്ന്. ക്രമം മാറിയാലും ലിങ്ക് അതേ ഭാഗത്തേക്ക് പോകും."""
+    keys = []
+    for c in live:
+        k = str(c.get("cid") or "").strip()
+        if not re.fullmatch(r"[a-z][a-z0-9]+", k):
+            k = "h" + hashlib.md5(str(c.get("title") or "").strip().encode("utf-8")).hexdigest()[:7]
+        while k in keys:
+            k += "x"
+        keys.append(k)
+    return keys
+
+
 def build_books():
     out = []
     for p in sorted((ROOT / "content/books").glob("*.yml")):
@@ -199,6 +214,7 @@ def build_books():
         # ഏറ്റവും ഒടുവിൽ റിലീസ് ചെയ്ത ഭാഗം: കാർഡിന്റെ സ്ഥാനവും അടയാളവും ഇതനുസരിച്ച്
         dates = [str(as_date(c.get("release_date")) or "") for c in live]
         latest = max(range(len(live)), key=lambda i: (dates[i], i))
+        keys = part_keys(live)
         cats = [c for c in dict.fromkeys(d.get("topics") or []) if c in CATEGORIES]
         try:
             planned = int(d.get("planned") or 0)
@@ -211,7 +227,7 @@ def build_books():
             "finished": bool(d.get("finished")), "date": dates[latest], "latest": latest,
             "cover": d.get("cover") or "", "total": planned if planned >= len(live) else 0,
             "next": str(upcoming[0]) if upcoming else "",
-            "chapters": [{"t": c.get("title", ""), "html": body_embeds(body_imgs(md(c.get("body", ""))))} for c in live],
+            "chapters": [{"k": k, "t": c.get("title", ""), "html": body_embeds(body_imgs(md(c.get("body", ""))))} for k, c in zip(keys, live)],
         })
     return out
 

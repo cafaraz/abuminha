@@ -8,5 +8,22 @@
 </head>
 <body>
   <script src="https://unpkg.com/decap-cms@3.17.3/dist/decap-cms.js"></script>
+  <script>
+  /* പുസ്തകം / പരമ്പര സേവ് ചെയ്യുമ്പോൾ ഓരോ ഭാഗത്തിനും മാറാത്ത ഒരു ID (ലിങ്ക് മാറാതിരിക്കാൻ) */
+  CMS.registerEventListener({name: "preSave", handler: ({entry}) => {
+    const data = entry.get("data");
+    if (entry.get("collection") !== "books") return data;
+    const list = data.get("chapters");
+    if (!list || !list.map) return data;
+    const seen = {};
+    return data.set("chapters", list.map(c => {
+      if (!c || !c.get) return c;
+      let id = c.get("cid");
+      if (!id || seen[id]) { do { id = "p" + Math.random().toString(36).slice(2, 9) } while (seen[id]); c = c.set("cid", id) }
+      seen[id] = 1;
+      return c;
+    }));
+  }});
+  </script>
 </body>
 </html>

@@ -604,7 +604,7 @@ const T={
   fThanks:"നന്ദി! നിങ്ങളുടെ അഭിപ്രായം ലഭിച്ചു.",fFail:"അയക്കാൻ കഴിഞ്ഞില്ല. ഒന്നുകൂടി ശ്രമിക്കുക",fViaWa:"അല്ലെങ്കിൽ WhatsApp വഴി അറിയിക്കുക",fSoon:"ഫോം ഉടൻ പ്രവർത്തനക്ഷമമാകും.",
   nextCh:d=>`അടുത്ത അധ്യായം ${d?fmtDate(d)+"-ന്":"ഉടൻ"} വരുന്നു`,soFar:(a,b)=>`ഇതുവരെ ${a} / ${b} അധ്യായങ്ങൾ പ്രസിദ്ധീകരിച്ചു.`,
   ks:"ലേഖന പരമ്പര",parts:"ഭാഗങ്ങൾ",nextPt:d=>`അടുത്ത ഭാഗം ${d?fmtDate(d)+"-ന്":"ഉടൻ"} വരുന്നു`,soFarN:(a,s)=>`തുടരും… ഇതുവരെ ${a} ${s?"ഭാഗങ്ങൾ":"അധ്യായങ്ങൾ"}`,soFarS:(a,b)=>`ഇതുവരെ ${a} / ${b} ഭാഗങ്ങൾ പ്രസിദ്ധീകരിച്ചു.`,
-  ptNo:(n,s)=>`${s?"ഭാഗം":"അധ്യായം"} ${n}`,newPt:(n,s)=>`പുതിയ ${s?"ഭാഗം":"അധ്യായം"}: ${n}`,done:"പൂർത്തിയായി",fromStart:s=>`${s?"ഒന്നാം ഭാഗം":"ഒന്നാം അധ്യായം"} മുതൽ വായിക്കാം`,theEnd:s=>s?"പരമ്പര പൂർത്തിയായി":"പുസ്തകം പൂർത്തിയായി"},
+  lastPt:"ഒടുവിൽ വന്നത്:",newPt:s=>`പുതിയ ${s?"ഭാഗം":"അധ്യായം"}`,done:"പൂർത്തിയായി",fromStart:s=>`${s?"ഒന്നാം ഭാഗം":"ഒന്നാം അധ്യായം"} മുതൽ വായിക്കാം`,theEnd:s=>s?"പരമ്പര പൂർത്തിയായി":"പുസ്തകം പൂർത്തിയായി"},
  en:{videos:"Videos",vidsLead:"YouTube videos and Facebook posts",allVids:"See all videos →",noVids:"Videos are coming soon.",home:"Home",sBooks:"Books",sArts:"Articles",sTopics:"Topics",latest:"Latest",popular:"Popular Articles",more:"See all writings →",showMore:"Show more",left:n=>`(${n} more)`,allTopics:"All topics",tyBooks:"Books",mltag:"മലയാളം",
   appBtn:"Install the app",iosT:"Add the app on iPhone",ios1:"Open this page in Safari.",ios2:"Tap the Share button (⬆) at the bottom.",ios3:"Choose \"Add to Home Screen\", then \"Add\".",ok:"OK",
   kf:"Picture book",kb:"Book",ka:"Article",pages:"pages",chs:"chapters",min:"min",minRead:"min read",by:"By",
@@ -620,7 +620,7 @@ const T={
   fThanks:"Thank you! Your message has been received.",fFail:"Could not send. Please try again",fViaWa:"or reach us on WhatsApp",fSoon:"The form will be active soon.",
   nextCh:d=>`Next chapter ${d?"on "+d:"coming soon"}`,soFar:(a,b)=>`${a} of ${b} chapters published so far.`,
   ks:"Series",parts:"parts",nextPt:d=>`Next part ${d?"on "+fmtDate(d):"coming soon"}`,soFarN:(a,s)=>`To be continued… ${a} ${s?"part":"chapter"}${a>1?"s":""} so far`,soFarS:(a,b)=>`${a} of ${b} parts published so far.`,
-  ptNo:(n,s)=>`${s?"Part":"Chapter"} ${n}`,newPt:(n,s)=>`New ${s?"part":"chapter"}: ${n}`,done:"Complete",fromStart:s=>`Read from ${s?"part":"chapter"} 1`,theEnd:s=>s?"Series complete":"Book complete"}};
+  lastPt:"Latest:",newPt:s=>`New ${s?"part":"chapter"}`,done:"Complete",fromStart:s=>`Read from ${s?"part":"chapter"} 1`,theEnd:s=>s?"Series complete":"Book complete"}};
 let LANG="ml";
 const t=k=>T[LANG][k];
 const catOf=id=>CATS.find(c=>c.id===id)||CATS[0];
@@ -661,9 +661,9 @@ const sortKey=i=>i.date?i.date.replace(/-/g,"")+i.id.slice(8):i.id;
 const kindName=i=>t(i.kind=="f"?"kf":i.kind=="b"?(i.b.series?"ks":"kb"):"ka");
 /* പരമ്പര / പുസ്തകം: 14 ദിവസം വരെ "പുതിയ ഭാഗം" അടയാളം; കാർഡ് പുതിയ ഭാഗത്തേക്ക്, പൂർത്തിയായി പഴകിയാൽ ആദ്യ ഭാഗത്തേക്ക് */
 const isNew=b=>!!b.date&&(Date.now()-new Date(b.date+"T00:00:00"))/864e5<14;
-const cardTo=i=>i.kind=="b"&&(isNew(i.b)||!i.b.finished)?`b-${i.id}-${i.b.latest}`:`${i.kind}-${i.id}`;
-const partLine=i=>{if(i.kind!="b")return"";const b=i.b,n=b.latest+1,c=b.chapters[b.latest];
- return `<span class="ptl"><b class="${isNew(b)?"nw":""}">${isNew(b)?T[LANG].newPt(n,b.series):b.finished?`${b.chapters.length} ${t(b.series?"parts":"chs")} · ${t("done")}`:T[LANG].ptNo(n,b.series)}</b>${(isNew(b)||!b.finished)&&c.t?` ${esc(c.t)}`:""}</span>`};
+const cardTo=i=>i.kind=="b"&&(isNew(i.b)||!i.b.finished)?`b-${i.id}-${i.b.chapters[i.b.latest].k}`:`${i.kind}-${i.id}`;
+const partLine=i=>{if(i.kind!="b")return"";const b=i.b,c=b.chapters[b.latest];
+ return `<span class="ptl"><b class="${isNew(b)?"nw":""}">${isNew(b)?T[LANG].newPt(b.series):b.finished?`${b.chapters.length} ${t(b.series?"parts":"chs")} · ${t("done")}`:t("lastPt")}</b>${(isNew(b)||!b.finished)&&c.t?` ${esc(c.t)}`:""}</span>`};
 const byLine=i=>i.author?`${t("by")}: ${esc(i.author)}${i.info?` (${esc(i.info)})`:""}`:"";
 
 let cur="home",mode="cat",sub=null,q="",fs=19,it=null,ch=0,pf=null;
@@ -836,7 +836,7 @@ function readText(kind,id,n){
  const k=catOf(it.cat);$("#v-read").setAttribute("style",gv(k));
  $("#v-read").classList.toggle("enread",it.cl=="en");
  const chs=kind=="b"?it.b.chapters:[{t:"",html:it.html}];
- ch=Math.max(0,Math.min(n||0,chs.length-1));const multi=chs.length>1;
+ const at=chs.findIndex(c=>c.k&&c.k==n);ch=at>=0?at:Math.max(0,Math.min(+n||0,chs.length-1));const multi=chs.length>1;
  const wide=innerWidth>820;
  $("#tocbox").style.display=multi&&wide?"block":"none";
  $(".rgrid").classList.toggle("one",!(multi&&wide));
@@ -844,20 +844,20 @@ function readText(kind,id,n){
  $("#tocbox h4").textContent=t(kind=="b"&&it.b.series?"parts":"chapters");
  $("#rtitle").textContent=it.title;
  $("#rfig").innerHTML=it.img?`<img src="${it.img}" alt="${esc(it.title)}">${it.cap?`<figcaption>${esc(it.cap)}</figcaption>`:""}`:"";$("#rfig").style.display=it.img?"":"none";
- $("#toc").innerHTML=chs.map((c,j)=>`<button data-ch="${j}" aria-current="${j===ch}">${esc(c.t)}</button>`).join("");
- $("#selchap").innerHTML=chs.map((c,j)=>`<option value="${j}" ${j===ch?"selected":""}>${esc(c.t)}</option>`).join("");
+ $("#toc").innerHTML=chs.map((c,j)=>`<button data-ch="${c.k||j}" aria-current="${j===ch}">${esc(c.t)}</button>`).join("");
+ $("#selchap").innerHTML=chs.map((c,j)=>`<option value="${c.k||j}" ${j===ch?"selected":""}>${esc(c.t)}</option>`).join("");
  $("#rmeta").innerHTML=`<span class="pill">${esc(subName(k,it.sub)||cname(k))}</span><span>${kind=="b"?`${kindName(it)} · ${chs.length} ${t(it.b.series?"parts":"chs")}${it.b.finished?" · "+t("done"):""}`:t("ka")}</span><span>${mins(it)} ${t("minRead")}</span>${it.author?`<span class="by">✍ ${byLine(it)}</span>`:""}`;
  const dl=it.kind!="a"?"":it.written?`📅 ${t("wLabel")}: ${fmtW(it.written)}${it.date?` · ${t("onSite")}: ${fmtDate(it.date)}`:""}`:it.date?`📅 ${fmtDate(it.date)}`:"";
  $("#rdate").textContent=dl;$("#rdate").style.display=dl?"":"none";
  const note=it.kind=="a"&&(isOld(it.written)||it.context);
  $("#oldnote").innerHTML=note?`<span>🕰</span><div>${it.written?`<b>${t("wLabel")}: ${fmtW(it.written)}</b>`:""}${it.context?`<i>${esc(it.context)}</i>`:""}${isOld(it.written)?`<small>${t("oldNote")}</small>`:""}</div>`:"";
  $("#oldnote").style.display=note?"":"none";
- $("#ralt").innerHTML=it.alt?`<button class="altbtn" data-abs="${LANG=="en"?"":"en:"}a-${it.id}">${t("alt")} →</button>`:kind=="b"&&ch>0?`<button class="altbtn" data-ch="0">⏮ ${T[LANG].fromStart(it.b.series)}</button>`:"";
+ $("#ralt").innerHTML=it.alt?`<button class="altbtn" data-abs="${LANG=="en"?"":"en:"}a-${it.id}">${t("alt")} →</button>`:kind=="b"&&ch>0?`<button class="altbtn" data-ch="${chs[0].k||0}">⏮ ${T[LANG].fromStart(it.b.series)}</button>`:"";
  const c=chs[ch];
  $("#art").innerHTML=`${c.t?`<h2>${esc(c.t)}</h2>`:""}${c.html}`;
  $("#art").style.setProperty("--fs",fs+"px");
  const pv=chs[ch-1],nx=chs[ch+1];
- $("#pager").innerHTML=multi?`${pv?`<button data-ch="${ch-1}"><small>${t("prev")}</small>${esc(pv.t)}</button>`:"<span></span>"}${nx?`<button data-ch="${ch+1}"><small>${t("next")}</small>${esc(nx.t)}</button>`:"<span></span>"}`:"";
+ $("#pager").innerHTML=multi?`${pv?`<button data-ch="${pv.k||ch-1}"><small>${t("prev")}</small>${esc(pv.t)}</button>`:"<span></span>"}${nx?`<button data-ch="${nx.k||ch+1}"><small>${t("next")}</small>${esc(nx.t)}</button>`:"<span></span>"}`:"";
  const last=kind=="b"&&ch==chs.length-1,sr=last&&it.b.series;
  $("#soon").innerHTML=!last?"":it.b.finished?`<b>${T[LANG].theEnd(sr)}</b>`:`<b>${T[LANG][sr?"nextPt":"nextCh"](it.b.next)}</b><span>${it.b.total>chs.length?T[LANG][sr?"soFarS":"soFar"](chs.length,it.b.total):T[LANG].soFarN(chs.length,sr)}</span>`;
  $("#soon").style.display=last?"":"none";
@@ -977,7 +977,7 @@ function route(){
  const L2=h.startsWith("en:")?"en":"ml";if(L2=="en")h=h.slice(3);
  if(L2!=LANG||!document.body.dataset.ready){LANG=L2;document.body.dataset.ready=1;sub=null;q="";$("#q").value="";applyLang()}
  const [kind,id,n]=h.split("-");
- if(kind=="a"||kind=="b")readText(kind,id,+n||0);
+ if(kind=="a"||kind=="b")readText(kind,id,n);
  else if(kind=="f")readFlip(id);
  else if(kind=="c"&&CATS.some(c=>c.id==id)){if(mode!="cat"||cur!=id){sub=null;q="";$("#q").value=""}mode="cat";cur=id;list()}
  else if(kind=="all"||h=="search"){const m=kind=="all"?"all":"search";if(mode!=m){q="";$("#q").value="";allCat=""}if(m=="all"){allType=id=="a"||id=="b"?id:"";if(allType=="b")allCat=""}mode=m;cur=m;list()}
